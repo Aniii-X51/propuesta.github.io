@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti 💖</title>
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        min-height: 100vh;
+        overflow-y: auto;
+        color: rgb(7, 7, 7);
+        text-align: center;
+        padding: 20px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 500px;
+        background: rgba(245, 163, 201, 0.85);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 0 20px rgba(255,255,255,0.4);
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    .message {
+        font-size: 1.2em;
+        line-height: 1.5;
+        margin-bottom: 15px;
+    }
+
+    button {
+        background: #ff4d6d;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 30px;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        transition: 0.3s;
+        margin: 5px;
+    }
+
+    button:hover {
+        background: #ff1e4d;
+    }
+
+    img {
+        width: 100%;
+        max-width: 300px;
+        height: 300px;
+        object-fit: cover;
+        border-radius: 15px;
+        margin-bottom: 15px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.4);
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.9);}
+        to {opacity: 1; transform: scale(1);}
+    }
+
+    .hearts {
+        position: fixed;
+        font-size: 2rem;
+        animation: floatUp 3s linear forwards;
+    }
+
+    @keyframes floatUp {
+        0% {transform: translateY(0); opacity: 1;}
+        100% {transform: translateY(-100px); opacity: 0;}
+    }
+
+    @media (max-width: 600px) {
+        .message {
+            font-size: 1em;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="message" id="message">Hola amor ❤️ espero no haberte asustado con esa broma jiji, sabes que te amo mucho.</div>
+    <img id="photo" src="img1.jpg" alt="Foto romántica">
+    <br>
+    <div id="buttons">
+        <button onclick="nextMessage()">Siguiente ➡️</button>
+    </div>
+</div>
+
+<script>
+    const messages = [
+        { text: "Hola amor ❤️ espero no haberte asustado con esa broma jiji, sabes que te amo mucho.", img: "img1.jpg" },
+        { text: "Quiero que sepas que eres la razón de mi felicidad cada día. Desde que llegaste a mi vida, todo tiene más color, más sentido, más amor. 💕🌸", img: "img2.jpg" },
+        { text: "Te amo con cada parte de mí, con cada pensamiento, con cada suspiro. Eres mi refugio y mi sueño cumplido.🌸", img: "img3.jpg" },
+        { text: "En el 2028 quiero cumplir el sueño más grande de mi vida: casarme contigo. Quiero prometerte que estaré para ti en cada risa, en cada lágrima y en cada aventura. Ese día será el comienzo de una eternidad a tu lado… 💍❤️ ¿Aceptas casarte conmigo en el 2028?", img: "img5.jpg" }
+    ];
+
+    let index = 0;
+
+    function nextMessage() {
+        index++;
+        if (index < messages.length) {
+            document.getElementById("message").textContent = messages[index].text;
+            document.getElementById("photo").src = messages[index].img;
+            if (index === messages.length - 1) {
+                document.getElementById("buttons").innerHTML = `
+                    <button onclick="answerYes()">💖 Sí</button>
+                    <button onclick="answerNo()">😔 No</button>
+                `;
+            }
+        }
+    }
+
+    function answerYes() {
+    for (let i = 0; i < 100; i++) {
+        const heart = document.createElement("div");
+        heart.className = "hearts";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = Math.random() * window.innerHeight + "px";
+        heart.textContent = ["❤️", "💖", "💕", "💘", "💓", "💍"][Math.floor(Math.random() * 6)];
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+    document.getElementById("message").textContent = "¡Sabía que dirías que sí! 💖💍 Eres mi vida entera mi amor TE AMOOOO.";
+    document.getElementById("buttons").innerHTML = `<button onclick="restart()">🔄 Volver al inicio</button>`;
+}
+
+
+    function answerNo() {
+        document.getElementById("message").textContent = "Está bien, entiendo 😔";
+        document.getElementById("buttons").innerHTML = `<button onclick="restart()">🔄 Volver al inicio</button>`;
+    }
+
+    function restart() {
+        index = 0;
+        document.getElementById("message").textContent = messages[0].text;
+        document.getElementById("photo").src = messages[0].img;
+        document.getElementById("buttons").innerHTML = `<button onclick="nextMessage()">Siguiente ➡️</button>`;
+    }
+</script>
+
+</body>
+</html>
+
+
+
